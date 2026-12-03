@@ -5,7 +5,7 @@
 ---
 
 **AI-powered tender response agent**   
-Cuts tender drafting time from days to hours by auto-assembling company knowledge base content into a structured, human-reviewed first draft.
+Assembles company knowledge base content into a structured, human-reviewed first draft of a tender response.
 
 ---
 
@@ -201,7 +201,7 @@ Status constants tracked throughout: `pending → analysing → retrieving → d
 ```bash
 cd backend
 uv sync
-cp .env.example .env   # fill in ANTHROPIC_API_KEY, SUPABASE_URL, SUPABASE_DB_URL, VOYAGE_API_KEY
+cp .env.example .env   # fill in ANTHROPIC_API_KEY, OPENAI_API_KEY, SUPABASE_URL, SUPABASE_ANON_KEY, SUPABASE_SERVICE_ROLE_KEY, SUPABASE_DB_URL
 uv run uvicorn main:app --reload
 ```
 
@@ -236,7 +236,7 @@ bulk_ingest_kb_directory("../Knowledge Base/kb")
 | `OPENAI_API_KEY` | Open AI API key |
 | `SUPABASE_URL` | Supabase project URL |
 | `SUPABASE_ANON_KEY` | Supabase anon key |
-| `SUPABASE_SERVICE_KEY` | Supabase service role key (admin writes) |
+| `SUPABASE_SERVICE_ROLE_KEY` | Supabase service role key (admin writes) |
 | `SUPABASE_DB_URL` | PostgreSQL connection string (transaction-mode pooler) |
 | `MAX_HITL_ITERATIONS` | Max human review rounds (default: 3) |
 

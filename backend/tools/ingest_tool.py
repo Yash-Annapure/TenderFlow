@@ -6,7 +6,7 @@ Flow per document:
   2. Enrich      → Claude tool-use         (structured JSON metadata)
   3. Guard       → enrichment.guard        (3-layer integrity check)
   4. Chunk       → core.chunker            (recursive text splitting)
-  5. Embed       → core.embeddings         (voyage-3-lite vectors)
+  5. Embed       → core.embeddings         (OpenAI text-embedding-3-small vectors)
   6. Upsert      → Supabase                (kb_documents + kb_chunks + kb_enrichments)
 
 The pipeline is synchronous and intended to run in a background thread

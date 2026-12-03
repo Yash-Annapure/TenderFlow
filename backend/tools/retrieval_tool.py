@@ -41,7 +41,7 @@ def retrieve_chunks(
     Perform a cosine similarity search against kb_chunks.
 
     Args:
-        query:       Natural language query (embedded with voyage-3-lite, input_type='query').
+        query:       Natural language query (embedded with OpenAI text-embedding-3-small).
         doc_types:   Filter to these doc_type values. Defaults to all types.
         sector_tags: Optional sector filter — only chunks matching at least one tag are returned.
         top_k:       Maximum chunks to return. Auto-selected per doc_type if a single type is given.

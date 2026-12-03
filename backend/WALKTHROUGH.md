@@ -12,9 +12,7 @@ End-to-end guide: setup → seed KB → run a tender → HITL loop → download 
 | uv | latest | Virtual env + dependency management |
 | Supabase project | any | Vector DB + checkpointing |
 | Anthropic API key | — | claude-sonnet-4-6, haiku, opus |
-| Voyage AI API key | — | voyage-3-lite embeddings |
-
-Get a Voyage AI key at https://dash.voyageai.com (free tier is enough for the demo).
+| OpenAI API key | — | text-embedding-3-small embeddings |
 
 ---
 
@@ -43,7 +41,7 @@ Edit `backend/.env`:
 
 ```
 ANTHROPIC_API_KEY=sk-ant-...
-VOYAGE_API_KEY=pa-...
+OPENAI_API_KEY=sk-...
 
 SUPABASE_URL=https://<ref>.supabase.co
 SUPABASE_ANON_KEY=eyJ...
@@ -119,7 +117,7 @@ What happens per document:
 2. **Enrich** — Claude extracts structured JSON metadata (Opus/Sonnet/Haiku by doc_type)
 3. **Guard** — 3-layer integrity check (structural → provenance → cross-doc consistency)
 4. **Chunk** — RecursiveCharacterTextSplitter (600 chars, 80 overlap)
-5. **Embed** — voyage-3-lite → 512-dim vectors
+5. **Embed** — OpenAI text-embedding-3-small → 512-dim vectors
 6. **Upsert** — `kb_documents` + `kb_chunks` + `kb_enrichments` rows in Supabase
 
 Documents in `guard_flagged` are committed but flagged for review.  
@@ -304,7 +302,7 @@ backend/
 │   └── settings.py          ← All secrets from .env via Pydantic BaseSettings
 │
 ├── core/                    ← Pure utilities, no business logic
-│   ├── embeddings.py        ← voyage-3-lite wrapper (512-dim)
+│   ├── embeddings.py        ← OpenAI text-embedding-3-small wrapper (512-dim)
 │   ├── supabase_client.py   ← Singleton anon + admin clients
 │   ├── document_parser.py   ← PDF / DOCX / MD / XLSX → plain text
 │   └── chunker.py           ← RecursiveCharacterTextSplitter (600/80)
@@ -370,7 +368,7 @@ justification text, and an Action Items checklist of gap flags.
 | Symptom | Likely cause | Fix |
 |---|---|---|
 | `SUPABASE_DB_URL` connection error | Wrong URL format | Use transaction-mode pooler (port 6543), not direct (5432) |
-| `voyageai` API key error | VOYAGE_API_KEY not set | Add to .env; create account at dash.voyageai.com |
+| OpenAI authentication error during ingest or retrieval | OPENAI_API_KEY not set | Add it to .env (used for embeddings) |
 | Bulk ingest returns 0 committed | KB path wrong | Confirm `KB_SEED_DIR` points to `../Knowledge Base/kb` |
 | Guard blocks all docs | Enrichment returning wrong values | Check Opus/Sonnet models are available on your Anthropic plan |
 | Graph never reaches `awaiting_review` | `interrupt_before` not firing | Confirm `langgraph>=0.2` installed; check `get_graph()` has `interrupt_before=["human_review"]` |

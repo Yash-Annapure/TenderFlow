@@ -25,7 +25,7 @@ CREATE TABLE IF NOT EXISTS kb_documents (
     uploaded_at     TIMESTAMPTZ DEFAULT now()
 );
 
--- One row per text chunk with 512-dim voyage-3-lite embedding
+-- One row per text chunk with 512-dim OpenAI text-embedding-3-small embedding
 CREATE TABLE IF NOT EXISTS kb_chunks (
     id                    UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     document_id           UUID REFERENCES kb_documents(id) ON DELETE CASCADE,
