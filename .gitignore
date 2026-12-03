@@ -1,5 +1,8 @@
 __MACOSX
 .claude
+.superpowers/
+frontend/.agents/
+frontend/.junie/
 kb
 sample_tender1_for_building.pdf
 
