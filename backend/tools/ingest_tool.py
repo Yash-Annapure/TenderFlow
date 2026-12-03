@@ -14,7 +14,6 @@ so the FastAPI route can return immediately with a task_id.
 """
 
 import logging
-import time
 import uuid
 from dataclasses import dataclass
 from pathlib import Path
@@ -262,9 +261,6 @@ def bulk_ingest_kb_directory(
             uploaded_by=uploaded_by,
         )
         results.append(result)
-        # Respect Voyage AI free-tier rate limit (3 RPM = 1 request per 20s)
-        if result.chunks_created > 0:
-            time.sleep(21)
 
     total = len(results)
     committed = sum(1 for r in results if r.status == "committed")
